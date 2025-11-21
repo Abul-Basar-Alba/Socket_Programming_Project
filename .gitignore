@@ -1,0 +1,10 @@
+/.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+/tmp/
+*.log
+.env
+/.vscode/
+node_modules/
