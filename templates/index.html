@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Voting System - Socket Programming</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗳️ Election Voting System</h1>
+            <p class="subtitle">Socket Programming with Multicast Communication</p>
+        </header>
+
+        <div class="info-panel" id="electorateInfo">
+            <h3>Electorate Information</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Electorate ID:</span>
+                    <span class="value" id="electorateId">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Multicast Group:</span>
+                    <span class="value" id="multicastGroup">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Port:</span>
+                    <span class="value" id="multicastPort">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-panel" id="statusPanel">
+            <h3>Voting Status</h3>
+            <div class="status-info">
+                <p><strong>Status:</strong> <span id="votingStatus" class="status-badge pending">Not Voted</span></p>
+                <p><strong>Your Vote:</strong> <span id="myVote">-</span></p>
+                <p><strong>Votes Received:</strong> <span id="votesReceived">0/5</span></p>
+            </div>
+        </div>
+
+        <div class="voting-section" id="votingSection">
+            <h2>Cast Your Vote</h2>
+            <p class="instruction">Choose one candidate (you can only vote once):</p>
+            
+            <div class="candidates">
+                <button class="candidate-btn candidate-a" onclick="castVote('A')" id="btnVoteA">
+                    <div class="candidate-letter">A</div>
+                    <div class="candidate-name">Candidate A</div>
+                </button>
+                
+                <button class="candidate-btn candidate-b" onclick="castVote('B')" id="btnVoteB">
+                    <div class="candidate-letter">B</div>
+                    <div class="candidate-name">Candidate B</div>
+                </button>
+            </div>
+            
+            <div id="voteMessage" class="message"></div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>Election Results</h2>
+            
+            <div class="results-grid">
+                <div class="result-card candidate-a-card">
+                    <h3>Candidate A</h3>
+                    <div class="vote-count" id="votesA">0</div>
+                    <div class="vote-label">votes</div>
+                </div>
+                
+                <div class="result-card candidate-b-card">
+                    <h3>Candidate B</h3>
+                    <div class="vote-count" id="votesB">0</div>
+                    <div class="vote-label">votes</div>
+                </div>
+            </div>
+
+            <div class="winner-announcement" id="winnerSection" style="display: none;">
+                <h2>🎉 Winner: <span id="winnerName"></span></h2>
+            </div>
+
+            <div class="vote-details">
+                <h3>Vote Details from All Electorates</h3>
+                <table id="voteTable">
+                    <thead>
+                        <tr>
+                            <th>Electorate ID</th>
+                            <th>Vote</th>
+                        </tr>
+                    </thead>
+                    <tbody id="voteTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            <p>CCE-314 Networking Sessional - Socket Programming Project</p>
+            <p>Multicast UDP Communication for Distributed Voting</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
